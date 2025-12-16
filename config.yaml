@@ -1,0 +1,52 @@
+# FLARE Configuration
+# Fast Light ensemble Against Rogue Emails
+
+data:
+  csv_path: "data/raw/enron_spam_data.csv"
+  train_split: 0.8
+  random_seed: 42
+  min_text_length: 10
+
+preprocessing:
+  combine_subject_body: true
+  fix_encoding: true
+  remove_nan: true
+  # NO stopword removal or stemming (transformers need natural text)
+
+embedding:
+  model_name: "distilbert-base-uncased"
+  indic_model_name: "ai4bharat/indic-bert"
+  max_length: 512
+  batch_size: 32
+  cache_embeddings: true
+  cache_dir: "artifacts/embeddings"
+
+structural_features:
+  - char_count
+  - word_count
+  - punctuation_density
+  - caps_ratio
+  - url_count
+  - email_mention_count
+  - numeric_ratio
+  - html_tag_presence
+  - avg_word_length
+  - spam_keyword_score
+
+lightgbm:
+  objective: "binary"
+  metric: ["binary_logloss", "auc"]
+  num_leaves: 31
+  learning_rate: 0.05
+  n_estimators: 1000
+  early_stopping_rounds: 20
+  is_unbalance: true
+  verbose: -1
+
+baseline:
+  model: "multinomial_nb"
+  tfidf_max_features: 10000
+
+api:
+  host: "0.0.0.0"
+  port: 8000

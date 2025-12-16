@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  flare-api:
+    build: .
+    container_name: flare-spam-detector
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount artifacts for model updates without rebuilding
+      - ./artifacts:/app/artifacts:ro
+      # Mount config for runtime changes
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    
+    # Resource limits (adjust based on your system)
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+        reservations:
+          memory: 2G
+
+  # Optional: GPU-enabled version
+  flare-api-gpu:
+    build: .
+    container_name: flare-spam-detector-gpu
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+      - ./config.yaml:/app/config.yaml:ro
+    environment:
+      - PYTHONPATH=/app
+      - PYTHONUNBUFFERED=1
+      - NVIDIA_VISIBLE_DEVICES=all
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    profiles:
+      - gpu  # Only start with: docker-compose --profile gpu up

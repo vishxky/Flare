@@ -1,0 +1,90 @@
+# ========================================
+# FLARE Project .gitignore
+# ========================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ---------- Virtual Environments ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- IDE & Editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-*
+
+# ---------- Jupyter Notebooks ----------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Notebook exports (optional - remove if you want to track these)
+notebooks/*.html
+notebooks/*.pdf
+
+# ---------- Data Files (Large) ----------
+# Raw data
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.tar.gz
+
+# Processed features (large numpy arrays)
+artifacts/features/*.npy
+artifacts/features/*.csv
+
+# ---------- Model Artifacts (Large) ----------
+artifacts/models/*.txt
+artifacts/models/*.pkl
+artifacts/models/*.bin
+artifacts/models/*.joblib
+artifacts/models/*.meta.pkl
+
+# Cached embeddings
+artifacts/embeddings/*.npy
+
+# ---------- Keep Directory Structure ----------
+!data/raw/.gitkeep
+!artifacts/models/.gitkeep
+!artifacts/embeddings/.gitkeep
+!artifacts/figures/.gitkeep
+!artifacts/features/.gitkeep
+
+# ---------- Generated Files ----------
+artifacts/*.csv
+*.log
+
+# ---------- OS Generated ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------- Docker ----------
+*.log
+docker-compose.override.yml
+
+# ---------- Environment Variables ----------
+.env
+.env.local
+.env.*.local
+
+# ---------- Personal Notes ----------
+Main.md
+NOTES.md
+TODO.md
+scratch/
+
+# ---------- Hugging Face Cache (Optional) ----------
+# Uncomment if you don't want to track HF cache
+# .cache/huggingface/
+
+# ---------- Testing ----------
+.coverage
+.pytest_cache/
+htmlcov/
